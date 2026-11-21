@@ -1,0 +1,25 @@
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# PyCharm
+.idea/
+
+# Local datasets
+data/raw/
+data/processed/
+
+# Trained models
+models/*.joblib
+models/*.pkl
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment secrets
+.env
