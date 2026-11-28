@@ -45,9 +45,9 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Navbar from './components/layout/Navbar'
 
 import Assessment from './pages/Assessment'
-import Analytics from './pages/Analytics'
-import Model from './pages/Model'
-import About from './pages/About'
+const Analytics = lazy(() => import('./pages/Analytics'))
+const Model = lazy(() => import('./pages/Model'))
+const About = lazy(() => import('./pages/About'))
 
 function App() {
   return (
