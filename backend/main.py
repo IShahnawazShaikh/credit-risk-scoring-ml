@@ -5,6 +5,8 @@ import uuid
 import pandas as pd
 
 from fastapi import FastAPI
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from backend.schemas import PredictionRequest
 from backend.model_loader import (
     model,
@@ -25,6 +27,17 @@ logger.setLevel(logging.INFO)
 
 # Initialize FastAPI application
 app = FastAPI(title="Credit Risk Scoring API")
+
+# Allow the local React application to access the API.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173"
+    ],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"]
+)
 
 
 # ============================================================
