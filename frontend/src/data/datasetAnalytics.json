@@ -1,0 +1,247 @@
+{
+  "dataset": {
+    "name": "Default of Credit Card Clients",
+    "source": "UCI Machine Learning Repository",
+    "currency": "TWD",
+    "targetColumn": "default_next_month"
+  },
+  "dataQuality": {
+    "originalRecords": 30000,
+    "cleanedRecords": 29965,
+    "duplicatesRemoved": 35,
+    "remainingDuplicates": 0,
+    "missingValues": 0,
+    "totalFeatures": 23,
+    "targetVariables": 1
+  },
+  "summaryStatistics": {
+    "averageCreditLimit": 167442.01,
+    "medianCreditLimit": 140000.0,
+    "averageAge": 35.49,
+    "minimumAge": 21,
+    "maximumAge": 79,
+    "defaultRate": 22.13
+  },
+  "defaultDistribution": [
+    {
+      "name": "No Default",
+      "count": 23335,
+      "percentage": 77.87
+    },
+    {
+      "name": "Default",
+      "count": 6630,
+      "percentage": 22.13
+    }
+  ],
+  "creditLimitDistribution": [
+    {
+      "range": "<50K",
+      "count": 4310
+    },
+    {
+      "range": "50K–100K",
+      "count": 7133
+    },
+    {
+      "range": "100K–200K",
+      "count": 7390
+    },
+    {
+      "range": "200K–300K",
+      "count": 6024
+    },
+    {
+      "range": "300K–500K",
+      "count": 4181
+    },
+    {
+      "range": "500K+",
+      "count": 927
+    }
+  ],
+  "ageGroupAnalysis": [
+    {
+      "ageGroup": "20–29",
+      "totalCustomers": 9603,
+      "defaultCustomers": 2196,
+      "defaultRate": 22.87
+    },
+    {
+      "ageGroup": "30–39",
+      "totalCustomers": 11226,
+      "defaultCustomers": 2275,
+      "defaultRate": 20.27
+    },
+    {
+      "ageGroup": "40–49",
+      "totalCustomers": 6456,
+      "defaultCustomers": 1481,
+      "defaultRate": 22.94
+    },
+    {
+      "ageGroup": "50–59",
+      "totalCustomers": 2341,
+      "defaultCustomers": 582,
+      "defaultRate": 24.86
+    },
+    {
+      "ageGroup": "60–69",
+      "totalCustomers": 314,
+      "defaultCustomers": 89,
+      "defaultRate": 28.34
+    },
+    {
+      "ageGroup": "70+",
+      "totalCustomers": 25,
+      "defaultCustomers": 7,
+      "defaultRate": 28.0
+    }
+  ],
+  "repaymentAnalysis": [
+    {
+      "repaymentStatus": "No Recorded Delay",
+      "totalCustomers": 23169,
+      "defaultCustomers": 3206,
+      "defaultRate": 13.84
+    },
+    {
+      "repaymentStatus": "1 Month Overdue",
+      "totalCustomers": 3667,
+      "defaultCustomers": 1248,
+      "defaultRate": 34.03
+    },
+    {
+      "repaymentStatus": "2 Months Overdue",
+      "totalCustomers": 2666,
+      "defaultCustomers": 1843,
+      "defaultRate": 69.13
+    },
+    {
+      "repaymentStatus": "3 Months Overdue",
+      "totalCustomers": 322,
+      "defaultCustomers": 244,
+      "defaultRate": 75.78
+    },
+    {
+      "repaymentStatus": "4+ Months Overdue",
+      "totalCustomers": 141,
+      "defaultCustomers": 89,
+      "defaultRate": 63.12
+    }
+  ],
+  "monthlyFinancialTrends": [
+    {
+      "month": "M6",
+      "averageBill": 38917.01,
+      "averagePayment": 5221.5
+    },
+    {
+      "month": "M5",
+      "averageBill": 40358.33,
+      "averagePayment": 4804.9
+    },
+    {
+      "month": "M4",
+      "averageBill": 43313.33,
+      "averagePayment": 4831.62
+    },
+    {
+      "month": "M3",
+      "averageBill": 47067.92,
+      "averagePayment": 5231.69
+    },
+    {
+      "month": "M2",
+      "averageBill": 49236.37,
+      "averagePayment": 5927.98
+    },
+    {
+      "month": "M1",
+      "averageBill": 51283.01,
+      "averagePayment": 5670.1
+    }
+  ],
+  "featureCorrelations": [
+    {
+      "feature": "pay_0",
+      "correlation": 0.325
+    },
+    {
+      "feature": "pay_2",
+      "correlation": 0.2637
+    },
+    {
+      "feature": "pay_3",
+      "correlation": 0.2352
+    },
+    {
+      "feature": "pay_4",
+      "correlation": 0.2166
+    },
+    {
+      "feature": "pay_5",
+      "correlation": 0.2041
+    },
+    {
+      "feature": "pay_6",
+      "correlation": 0.1867
+    },
+    {
+      "feature": "credit_limit",
+      "correlation": -0.1539
+    },
+    {
+      "feature": "pay_amt1",
+      "correlation": -0.073
+    },
+    {
+      "feature": "pay_amt2",
+      "correlation": -0.0586
+    },
+    {
+      "feature": "pay_amt4",
+      "correlation": -0.0569
+    },
+    {
+      "feature": "pay_amt3",
+      "correlation": -0.0563
+    },
+    {
+      "feature": "pay_amt5",
+      "correlation": -0.0552
+    },
+    {
+      "feature": "pay_amt6",
+      "correlation": -0.0533
+    },
+    {
+      "feature": "bill_amt1",
+      "correlation": -0.0198
+    },
+    {
+      "feature": "bill_amt2",
+      "correlation": -0.0143
+    },
+    {
+      "feature": "bill_amt3",
+      "correlation": -0.0142
+    },
+    {
+      "feature": "age",
+      "correlation": 0.0136
+    },
+    {
+      "feature": "bill_amt4",
+      "correlation": -0.0103
+    },
+    {
+      "feature": "bill_amt5",
+      "correlation": -0.0069
+    },
+    {
+      "feature": "bill_amt6",
+      "correlation": -0.0055
+    }
+  ]
+}
