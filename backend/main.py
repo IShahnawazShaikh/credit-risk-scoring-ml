@@ -1,10 +1,11 @@
 
 import logging
+import os
 import time
 import uuid
+
 import pandas as pd
 
-from fastapi import FastAPI
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from backend.schemas import PredictionRequest
@@ -15,7 +16,6 @@ from backend.model_loader import (
     DEFAULT_CLASS_INDEX
 )
 
-
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(name)s | %(message)s"
@@ -24,14 +24,23 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
 
+CLASSIFICATION_THRESHOLD = 0.5
+
+# Allow frontend origins to be configured for each environment.
+allowed_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "ALLOWED_ORIGINS",
+        "http://localhost:5173"
+    ).split(",")
+    if origin.strip()
+]
 
 app = FastAPI(title="Credit Risk Scoring API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173"
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=False,
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"]
@@ -55,38 +64,23 @@ def health_check():
 def predict(request: PredictionRequest):
 
     request_id = str(uuid.uuid4())
-
     start_time = time.perf_counter()
 
     logger.info("[%s] Prediction request received", request_id)
 
     try:
-
         input_data = request.model_dump()
 
-        logger.info(
-            "[%s] Request converted to dictionary: %s",
-            request_id, input_data
-        )
-
-
-        # The scaler expects the feature order saved during training.
+        # Preserve the feature order used during model training.
         input_df = pd.DataFrame(
             [input_data],
             columns=feature_columns
         )
 
         logger.info(
-            "[%s] DataFrame created | Shape: %s",
+            "[%s] Input DataFrame created | Shape: %s",
             request_id, input_df.shape
         )
-
-        logger.info(
-            "[%s] Complete Input DataFrame:\n%s",
-            request_id,
-            input_df.T.to_string(header=False)
-        )
-
 
         scaled_data = scaler.transform(input_df)
 
@@ -95,83 +89,22 @@ def predict(request: PredictionRequest):
             request_id, scaled_data.shape
         )
 
-        scaled_df = pd.DataFrame(
-            scaled_data,
-            columns=feature_columns
-        )
-
-        logger.info(
-            "[%s] Complete Scaled DataFrame:\n%s",
-            request_id,
-            scaled_df.T.to_string(header=False)
-        )
-
-
         probabilities = model.predict_proba(scaled_data)
-
-        logger.info(
-            "[%s] Model classes: %s",
-            request_id, model.classes_
-        )
-
-        logger.info(
-            "[%s] Class probabilities: %s",
-            request_id, probabilities
-        )
-
-        logger.info(
-            "[%s] Probability shape: %s",
-            request_id, probabilities.shape
-        )
-
-        logger.info(
-            "[%s] Total customers: %s",
-            request_id, probabilities.shape[0]
-        )
-
-        logger.info(
-            "[%s] Total classes: %s",
-            request_id, probabilities.shape[1]
-        )
-
 
         default_probability = float(
             probabilities[0][DEFAULT_CLASS_INDEX]
         )
 
-        logger.info(
-            "[%s] Default class index: %s",
-            request_id, DEFAULT_CLASS_INDEX
+        prediction = int(
+            default_probability >= CLASSIFICATION_THRESHOLD
         )
-
-        logger.info(
-            "[%s] Default probability: %.4f",
-            request_id, default_probability
-        )
-
-
-        threshold = 0.5
-
-        prediction = int(default_probability >= threshold)
-
-        logger.info(
-            "[%s] Threshold: %s | Prediction: %s",
-            request_id, threshold, prediction
-        )
-
 
         response = {
             "default_probability": round(default_probability, 4),
             "prediction": prediction,
-            "threshold": threshold,
+            "threshold": CLASSIFICATION_THRESHOLD,
             "result": "Default" if prediction == 1 else "No Default"
         }
-
-        logger.info(
-            "[%s] Prediction response: %s",
-            request_id, response
-        )
-
 
         execution_time = (
             time.perf_counter() - start_time
@@ -184,12 +117,6 @@ def predict(request: PredictionRequest):
 
         return response
 
-
     except Exception:
-
-        logger.exception(
-            "[%s] Prediction failed",
-            request_id
-        )
-
+        logger.error("[%s] Prediction failed", request_id)
         raise
