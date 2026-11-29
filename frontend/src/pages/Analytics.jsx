@@ -6,7 +6,6 @@ import {
   Wallet,
   Users,
   ChartNoAxesCombined,
-  ChartColumn,
   TrendingUp,
   Info
 } from 'lucide-react'
