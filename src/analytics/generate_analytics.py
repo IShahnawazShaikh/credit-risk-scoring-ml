@@ -5,12 +5,6 @@ from pathlib import Path
 import pandas as pd
 
 
-# ==========================================================
-# PROJECT PATH CONFIGURATION
-# ==========================================================
-
-# Resolve the project root independently of the directory
-# from which the Python script is executed.
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 DATASET_PATH = (
@@ -27,10 +21,6 @@ OUTPUT_PATH = (
 
 TARGET_COLUMN = "default_next_month"
 
-
-# ==========================================================
-# DATASET COLUMN MAPPING
-# ==========================================================
 
 # Supports both the original UCI column names and the
 # renamed columns used during exploratory data analysis.
@@ -82,10 +72,6 @@ EXPECTED_COLUMNS = [
 ]
 
 
-# ==========================================================
-# 1. LOAD AND VALIDATE DATASET
-# ==========================================================
-
 def load_dataset():
 
     if not DATASET_PATH.exists():
@@ -96,12 +82,10 @@ def load_dataset():
 
     df = pd.read_csv(DATASET_PATH)
 
-    # Standardize column names.
     df.columns = df.columns.str.strip()
 
     df = df.rename(columns=COLUMN_MAPPING)
 
-    # Verify that all required features are available.
     missing_columns = [
         column
         for column in EXPECTED_COLUMNS
@@ -114,18 +98,14 @@ def load_dataset():
             f"Missing dataset columns: {missing_columns}"
         )
 
-    # Retain only the 23 features and target.
-    # This excludes identifiers and CSV index columns.
     df = df[EXPECTED_COLUMNS].copy()
 
-    # Ensure all model features are numeric.
     df = df.apply(pd.to_numeric, errors="raise")
 
     if df.empty:
 
         raise ValueError("Dataset is empty.")
 
-    # Avoid silently calculating statistics on incomplete data.
     if df.isna().any().any():
 
         raise ValueError(
@@ -133,7 +113,6 @@ def load_dataset():
             "Review the data before generating analytics."
         )
 
-    # Ensure that the target contains valid binary labels.
     if not df[TARGET_COLUMN].isin([0, 1]).all():
 
         raise ValueError(
@@ -143,10 +122,6 @@ def load_dataset():
     return df
 
 
-# ==========================================================
-# 2. CLEAN DATASET AND CALCULATE DATA QUALITY
-# ==========================================================
-
 def clean_dataset(df):
 
     original_records = len(df)
@@ -155,7 +130,6 @@ def clean_dataset(df):
 
     duplicate_records = int(df.duplicated().sum())
 
-    # Remove exact full-row duplicates only.
     # Feature-only duplicates are intentionally retained.
     cleaned_df = df.drop_duplicates().reset_index(drop=True)
 
@@ -175,10 +149,6 @@ def clean_dataset(df):
 
     return cleaned_df, data_quality
 
-
-# ==========================================================
-# 3. DEFAULT CLASS DISTRIBUTION
-# ==========================================================
 
 def calculate_default_distribution(df):
 
@@ -209,10 +179,6 @@ def calculate_default_distribution(df):
         }
     ]
 
-
-# ==========================================================
-# 4. CREDIT LIMIT DISTRIBUTION
-# ==========================================================
 
 def calculate_credit_limit_distribution(df):
 
@@ -257,10 +223,6 @@ def calculate_credit_limit_distribution(df):
     ]
 
 
-# ==========================================================
-# 5. AGE GROUP DEFAULT ANALYSIS
-# ==========================================================
-
 def calculate_age_group_analysis(df):
 
     analysis_df = df.copy()
@@ -293,11 +255,6 @@ def calculate_age_group_analysis(df):
         right=False
     )
 
-    # For a binary target:
-    # count = total customers
-    # sum   = total defaulters
-    # mean  = default rate
-
     grouped = (
         analysis_df
         .groupby("age_group", observed=True)[TARGET_COLUMN]
@@ -322,10 +279,6 @@ def calculate_age_group_analysis(df):
         for row in grouped.itertuples(index=False)
     ]
 
-
-# ==========================================================
-# 6. REPAYMENT BEHAVIOR ANALYSIS
-# ==========================================================
 
 def calculate_repayment_analysis(df):
 
@@ -386,15 +339,11 @@ def calculate_repayment_analysis(df):
     ]
 
 
-# ==========================================================
-# 7. MONTHLY FINANCIAL TRENDS
-# ==========================================================
-
 def calculate_monthly_financial_trends(df):
 
     monthly_trends = []
 
-    # Iterate from the oldest month to the latest month.
+    # Month 6 is the oldest statement, so it comes first on the chart.
     for month in range(6, 0, -1):
 
         bill_column = f"bill_amt{month}"
@@ -416,14 +365,7 @@ def calculate_monthly_financial_trends(df):
     return monthly_trends
 
 
-# ==========================================================
-# 8. FEATURE CORRELATION WITH TARGET
-# ==========================================================
-
 def calculate_feature_correlations(df):
-
-    # Pearson correlation measures linear association.
-    # It does not establish causation or model importance.
 
     # Exclude nominal demographic categories because their
     # numeric codes do not represent meaningful distances.
@@ -442,8 +384,6 @@ def calculate_feature_correlations(df):
         .dropna()
     )
 
-    # Sort by absolute correlation strength.
-    # Preserve the original positive or negative sign.
     correlations = correlations.reindex(
         correlations.abs()
         .sort_values(ascending=False)
@@ -458,10 +398,6 @@ def calculate_feature_correlations(df):
         for feature, value in correlations.items()
     ]
 
-
-# ==========================================================
-# 9. DATASET SUMMARY STATISTICS
-# ==========================================================
 
 def calculate_summary_statistics(df):
 
@@ -486,10 +422,6 @@ def calculate_summary_statistics(df):
         )
     }
 
-
-# ==========================================================
-# 10. GENERATE ANALYTICS JSON
-# ==========================================================
 
 def generate_analytics():
 
@@ -535,14 +467,11 @@ def generate_analytics():
             calculate_feature_correlations(df)
     }
 
-    # Create the output directory if it does not exist.
     OUTPUT_PATH.parent.mkdir(
         parents=True,
         exist_ok=True
     )
 
-    # Export aggregated analytics only.
-    # Individual customer records are not exported.
     with OUTPUT_PATH.open(
         "w",
         encoding="utf-8"
@@ -576,10 +505,6 @@ def generate_analytics():
         f"{OUTPUT_PATH.stat().st_size / 1024:.2f} KB"
     )
 
-
-# ==========================================================
-# SCRIPT ENTRY POINT
-# ==========================================================
 
 if __name__ == "__main__":
 

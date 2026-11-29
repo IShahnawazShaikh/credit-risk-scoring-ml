@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useRef } from 'react'
 
 import {
@@ -41,47 +40,24 @@ import {
   predictCreditRisk
 } from '../services/predictionService'
 
-
 function Assessment() {
 
-  // ========================================================
-  // STATE MANAGEMENT
-  // ========================================================
-
-  // State containing all 23 model input features.
   const [formData, setFormData] = useState({
     ...INITIAL_ASSESSMENT_DATA
   })
 
-  // Stores the actual prediction API response.
   const [result, setResult] = useState(null)
 
-  // Tracks whether an API request is in progress.
   const [loading, setLoading] = useState(false)
 
-  // Stores validation or API error messages.
   const [error, setError] = useState('')
 
-  // Stores the exact customer data used for prediction.
-  // Financial charts and summary use this data.
+  // The charts use the values submitted with the prediction.
   const [assessmentData, setAssessmentData] = useState(null)
 
-
-  // ========================================================
-  // DOM REFERENCES
-  // ========================================================
-
-  // References provide direct access to DOM elements
-  // without triggering component re-renders.
   const assessmentFormRef = useRef(null)
   const assessmentResultsRef = useRef(null)
 
-
-  // ========================================================
-  // AUTOMATIC SCROLL TO ASSESSMENT RESULTS
-  // ========================================================
-
-  // Execute after React renders a successful prediction.
   useEffect(() => {
 
     if (!result || loading) return
@@ -90,21 +66,17 @@ function Assessment() {
 
     if (!resultsPanel) return
 
-    // Determine the position relative to the viewport.
     const position = resultsPanel.getBoundingClientRect()
 
     // Account for the sticky navigation bar.
     const navbarOffset = 96
 
-    // Scroll only when the result heading is outside
-    // the useful visible screen area.
     const shouldScroll =
       position.top < navbarOffset ||
       position.top > window.innerHeight - 180
 
     if (shouldScroll) {
 
-      // Respect the user's reduced motion preference.
       const prefersReducedMotion = window.matchMedia(
         '(prefers-reduced-motion: reduce)'
       ).matches
@@ -120,11 +92,6 @@ function Assessment() {
 
   }, [result, loading])
 
-
-  // ========================================================
-  // CLEAR PREVIOUS ASSESSMENT
-  // ========================================================
-
   const clearAssessment = () => {
 
     setResult(null)
@@ -132,11 +99,6 @@ function Assessment() {
     setError('')
 
   }
-
-
-  // ========================================================
-  // HANDLE INPUT CHANGES
-  // ========================================================
 
   const handleChange = (event) => {
 
@@ -147,29 +109,17 @@ function Assessment() {
       [name]: value
     }))
 
-    // Prevent displaying outdated prediction results.
     clearAssessment()
 
   }
-
-
-  // ========================================================
-  // LOAD SYNTHETIC CUSTOMER SAMPLE
-  // ========================================================
 
   const loadSample = (sample) => {
 
     setFormData({ ...sample })
 
-    // Clear results associated with the previous customer.
     clearAssessment()
 
   }
-
-
-  // ========================================================
-  // RESET ASSESSMENT
-  // ========================================================
 
   const handleReset = () => {
 
@@ -181,11 +131,6 @@ function Assessment() {
 
   }
 
-
-  // ========================================================
-  // RETURN TO ASSESSMENT FORM
-  // ========================================================
-
   const handleEditInputs = () => {
 
     const formPanel = assessmentFormRef.current
@@ -196,7 +141,6 @@ function Assessment() {
       '(prefers-reduced-motion: reduce)'
     ).matches
 
-    // Scroll back to the assessment form.
     formPanel.scrollIntoView({
       behavior: prefersReducedMotion
         ? 'instant'
@@ -204,7 +148,6 @@ function Assessment() {
       block: 'start'
     })
 
-    // Find and focus the first editable input.
     const firstInput = formPanel.querySelector(
       'input:not(:disabled)'
     )
@@ -213,21 +156,12 @@ function Assessment() {
       preventScroll: true
     })
 
-    // Do not clear the existing result here.
-    // Results are cleared only when an input changes.
-
   }
-
-
-  // ========================================================
-  // SUBMIT CREDIT RISK ASSESSMENT
-  // ========================================================
 
   const handleSubmit = async (event) => {
 
     event.preventDefault()
 
-    // Prevent duplicate API requests.
     if (loading) return
 
     setLoading(true)
@@ -236,35 +170,18 @@ function Assessment() {
 
     try {
 
-      // STEP 1:
-      // Validate and convert all 23 features into numbers.
       const payload = buildPredictionPayload(formData)
 
-
-      // STEP 2:
-      // Call the actual FastAPI prediction endpoint.
       const predictionResponse = await predictCreditRisk(
         payload
       )
 
-
-      // STEP 3:
-      // Store the actual model prediction.
       setResult(predictionResponse)
 
-
-      // STEP 4:
-      // Preserve the exact financial data sent to the model.
       setAssessmentData({ ...payload })
-
-
-      // Automatic scrolling is handled by useEffect
-      // after the updated result has been rendered.
-
 
     } catch (err) {
 
-      // FastAPI/Pydantic validation errors.
       if (err.response?.status === 422) {
 
         const details = err.response.data?.detail
@@ -296,14 +213,12 @@ function Assessment() {
         err.code === 'ETIMEDOUT'
       ) {
 
-        // API request timeout.
         setError(
           'The prediction request timed out. Please try again.'
         )
 
       } else if (err.response) {
 
-        // Backend returned an unsuccessful HTTP response.
         setError(
           'The prediction service encountered an error. ' +
           'Please try again.'
@@ -311,7 +226,6 @@ function Assessment() {
 
       } else if (err.request) {
 
-        // Backend is unavailable or unreachable.
         setError(
           'Unable to connect to the prediction service. ' +
           'Please check backend availability.'
@@ -319,7 +233,6 @@ function Assessment() {
 
       } else {
 
-        // Frontend validation or unexpected errors.
         setError(
           err.message || 'Unable to complete assessment.'
         )
@@ -328,42 +241,25 @@ function Assessment() {
 
     } finally {
 
-      // Always stop the loading state.
       setLoading(false)
 
     }
 
   }
 
-
-  // ========================================================
-  // RENDER ASSESSMENT PAGE
-  // ========================================================
-
   return (
     <>
 
       <HeroBanner />
 
-
-      {/* Main dashboard container */}
       <main className="w-full max-w-[1800px] mx-auto
                        px-3 sm:px-5 lg:px-6
                        py-3 lg:py-4">
 
-        {/*
-          Desktop: 43% assessment and 57% results.
-          Tablet and mobile: vertically stacked panels.
-        */}
         <div className="grid grid-cols-1
                         xl:grid-cols-[minmax(0,43fr)_minmax(0,57fr)]
                         gap-3 lg:gap-4
                         items-start">
-
-
-          {/* ============================================== */}
-          {/* LEFT PANEL: ASSESSMENT FORM                    */}
-          {/* ============================================== */}
 
           <section
             ref={assessmentFormRef}
@@ -377,7 +273,6 @@ function Assessment() {
                        scroll-mt-24"
           >
 
-            {/* Assessment heading */}
             <div className="flex items-center
                             gap-2 sm:gap-3 mb-4">
 
@@ -394,11 +289,6 @@ function Assessment() {
               </h2>
 
             </div>
-
-
-            {/* ========================================== */}
-            {/* SYNTHETIC CUSTOMER SAMPLES                 */}
-            {/* ========================================== */}
 
             <div className="mb-4 rounded-xl
                             bg-surface-lavender/60
@@ -418,7 +308,6 @@ function Assessment() {
 
               </div>
 
-
               <p className="text-xs text-ink-secondary
                             mt-1.5 mb-3">
 
@@ -427,8 +316,6 @@ function Assessment() {
 
               </p>
 
-
-              {/* Equal-width sample buttons */}
               <div className="grid grid-cols-1
                               sm:grid-cols-2 gap-2">
 
@@ -448,7 +335,6 @@ function Assessment() {
                   Regular Repayment
 
                 </button>
-
 
                 <button
                   type="button"
@@ -471,38 +357,24 @@ function Assessment() {
 
             </div>
 
-
-            {/* ========================================== */}
-            {/* MAIN ASSESSMENT FORM                       */}
-            {/* ========================================== */}
-
             <form onSubmit={handleSubmit}>
 
-              {/* Prevent input changes during prediction */}
               <fieldset
                 disabled={loading}
                 className="min-w-0 disabled:opacity-70"
               >
 
-                {/* Customer demographic information */}
                 <CustomerInformation
                   formData={formData}
                   onChange={handleChange}
                 />
 
-
-                {/* Six-month financial history */}
                 <FinancialHistory
                   formData={formData}
                   onChange={handleChange}
                 />
 
               </fieldset>
-
-
-              {/* ======================================== */}
-              {/* API AND VALIDATION ERRORS                */}
-              {/* ======================================== */}
 
               {error && (
 
@@ -540,15 +412,9 @@ function Assessment() {
 
               )}
 
-
-              {/* ======================================== */}
-              {/* ASSESSMENT ACTION BUTTONS                */}
-              {/* ======================================== */}
-
               <div className="mt-4 flex flex-col
                               sm:flex-row gap-3">
 
-                {/* Submit assessment */}
                 <button
                   type="submit"
                   disabled={loading}
@@ -592,8 +458,6 @@ function Assessment() {
 
                 </button>
 
-
-                {/* Reset assessment */}
                 <button
                   type="button"
                   disabled={loading}
@@ -622,11 +486,6 @@ function Assessment() {
 
           </section>
 
-
-          {/* ============================================== */}
-          {/* RIGHT PANEL: UNIFIED ASSESSMENT DASHBOARD      */}
-          {/* ============================================== */}
-
           <section
             ref={assessmentResultsRef}
             id="assessment-results"
@@ -640,21 +499,16 @@ function Assessment() {
                        scroll-mt-24"
           >
 
-            {/* SECTION 1: Prediction result and risk gauge */}
             <PredictionResult
               result={result}
               loading={loading}
               onEditInputs={handleEditInputs}
             />
 
-
-            {/* SECTION 2: Dynamic financial summary */}
             <FinancialSummary
               assessmentData={assessmentData}
             />
 
-
-            {/* SECTION 3: Historical financial trends */}
             <FinancialCharts
               assessmentData={assessmentData}
             />

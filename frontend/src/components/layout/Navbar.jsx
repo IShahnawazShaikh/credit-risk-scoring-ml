@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import {
@@ -19,7 +18,6 @@ const navigationItems = [
 
 function Navbar() {
 
-  // Controls mobile navigation visibility.
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
@@ -33,7 +31,6 @@ function Navbar() {
 
         <div className="flex items-center justify-between gap-3">
 
-          {/* Application branding */}
           <NavLink
             to="/"
             onClick={() => setMenuOpen(false)}
@@ -63,7 +60,6 @@ function Navbar() {
             </span>
           </NavLink>
 
-          {/* Desktop navigation */}
           <nav
             aria-label="Desktop navigation"
             className="hidden lg:flex items-center gap-3"
@@ -90,7 +86,6 @@ function Navbar() {
             ))}
           </nav>
 
-          {/* Mobile hamburger button */}
           <button
             type="button"
             onClick={() => setMenuOpen(previous => !previous)}
@@ -107,7 +102,6 @@ function Navbar() {
 
         </div>
 
-        {/* Mobile navigation dropdown */}
         {menuOpen && (
           <nav
             id="mobile-navigation"

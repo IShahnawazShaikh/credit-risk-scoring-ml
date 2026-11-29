@@ -1,11 +1,3 @@
-
-// ============================================================
-// INITIAL ASSESSMENT FORM DATA
-// ============================================================
-
-// All 23 input features required by the ML model.
-// Empty values prevent accidental predictions using missing data.
-
 export const INITIAL_ASSESSMENT_DATA = {
   credit_limit: '',
   sex: '',
@@ -35,20 +27,10 @@ export const INITIAL_ASSESSMENT_DATA = {
   pay_amt6: ''
 }
 
-
-// ============================================================
-// GENDER OPTIONS
-// ============================================================
-
 export const GENDER_OPTIONS = [
   { value: 1, label: 'Male' },
   { value: 2, label: 'Female' }
 ]
-
-
-// ============================================================
-// EDUCATION OPTIONS
-// ============================================================
 
 export const EDUCATION_OPTIONS = [
   { value: 1, label: 'Graduate School' },
@@ -60,25 +42,12 @@ export const EDUCATION_OPTIONS = [
   { value: 6, label: 'Unknown (Code 6)' }
 ]
 
-
-// ============================================================
-// MARITAL STATUS OPTIONS
-// ============================================================
-
 export const MARITAL_STATUS_OPTIONS = [
   { value: 1, label: 'Married' },
   { value: 2, label: 'Single' },
   { value: 3, label: 'Others' },
   { value: 0, label: 'Unknown' }
 ]
-
-
-// ============================================================
-// REPAYMENT STATUS OPTIONS
-// ============================================================
-
-// Historical repayment codes used by the trained UCI model.
-// Codes -2 and 0 use commonly accepted interpretations.
 
 export const REPAYMENT_STATUS_OPTIONS = [
   { value: -2, label: 'No Consumption' },
@@ -95,12 +64,6 @@ export const REPAYMENT_STATUS_OPTIONS = [
   { value: 9, label: '9+ Months Overdue' }
 ]
 
-
-// ============================================================
-// SIX-MONTH FINANCIAL HISTORY FIELD MAPPING
-// ============================================================
-
-// Map UI fields to the exact backend feature names.
 // The original dataset uses pay_0 for the latest month
 // and pay_2 through pay_6 for the previous five months.
 
@@ -143,14 +106,6 @@ export const FINANCIAL_HISTORY_FIELDS = [
   }
 ]
 
-
-// ============================================================
-// SYNTHETIC SAMPLE: LOWER-RISK CUSTOMER
-// ============================================================
-
-// Relatively low credit utilization, revolving credit
-// and consistent recorded payment amounts.
-
 export const LOW_RISK_SAMPLE = {
   credit_limit: 200000,
   sex: 2,
@@ -179,14 +134,6 @@ export const LOW_RISK_SAMPLE = {
   pay_amt5: 5000,
   pay_amt6: 5000
 }
-
-
-// ============================================================
-// SYNTHETIC SAMPLE: HIGHER-RISK CUSTOMER
-// ============================================================
-
-// High credit utilization, overdue repayments
-// and very low recorded payment amounts.
 
 export const HIGH_RISK_SAMPLE = {
   credit_limit: 50000,

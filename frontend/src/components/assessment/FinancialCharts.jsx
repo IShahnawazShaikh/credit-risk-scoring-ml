@@ -1,4 +1,3 @@
-
 import { useId } from 'react'
 
 import {
@@ -20,11 +19,6 @@ import {
   ReferenceLine
 } from 'recharts'
 
-
-// ============================================================
-// FORMAT CURRENCY
-// ============================================================
-
 function formatCurrency(amount) {
 
   return new Intl.NumberFormat('en-TW', {
@@ -35,19 +29,6 @@ function formatCurrency(amount) {
   }).format(amount)
 
 }
-
-
-// ============================================================
-// FORMAT CHART AXIS VALUES
-// ============================================================
-
-// Examples:
-// 5000    -> 5k
-// 19500   -> 19.5k
-// 1000000 -> 1M
-// -5000   -> -5k
-//
-// Compact values prevent unnecessary chart axis spacing.
 
 function formatAxisValue(value) {
 
@@ -69,14 +50,8 @@ function formatAxisValue(value) {
 
 }
 
-
-// ============================================================
-// CUSTOM CHART TOOLTIP
-// ============================================================
-
 function FinancialTooltip({ active, payload, label }) {
 
-  // Recharts provides these properties automatically.
   if (!active || !payload?.length) {
     return null
   }
@@ -123,11 +98,6 @@ function FinancialTooltip({ active, payload, label }) {
   )
 }
 
-
-// ============================================================
-// REUSABLE CHART CARD
-// ============================================================
-
 function ChartCard({
   title,
   icon: Icon,
@@ -143,7 +113,6 @@ function ChartCard({
                     from-white to-[#F8FBFA]
                     p-3 sm:p-4">
 
-      {/* Chart heading */}
       <div className="flex items-center gap-2 mb-3">
 
         <Icon
@@ -160,8 +129,6 @@ function ChartCard({
 
       </div>
 
-
-      {/* Responsive chart container */}
       <div className="w-full min-w-0
                       h-[190px] sm:h-[200px]
                       xl:h-[180px] 2xl:h-[200px]">
@@ -170,8 +137,6 @@ function ChartCard({
 
       </div>
 
-
-      {/* Latest financial value */}
       <div className="mt-3 pt-3
                       border-t border-[#E8E4ED]">
 
@@ -196,39 +161,19 @@ function ChartCard({
   )
 }
 
-
-// ============================================================
-// FINANCIAL CHARTS COMPONENT
-// ============================================================
-
 function FinancialCharts({ assessmentData }) {
 
-  // Generate unique SVG gradient IDs to avoid conflicts
-  // if multiple chart components are rendered.
   const chartId = useId()
 
   const billGradientId = `${chartId}-bill`
   const paymentGradientId = `${chartId}-payment`
 
-
-  // Display charts only after successful prediction.
   if (!assessmentData) {
     return null
   }
 
-
-  // ========================================================
-  // PREPARE CHRONOLOGICAL CHART DATA
-  // ========================================================
-
-  // Dataset convention:
   // M1 = Most recent month
   // M6 = Oldest month
-  //
-  // Charts display oldest to newest:
-  // M6 -> M5 -> M4 -> M3 -> M2 -> M1
-  //
-  // This makes financial trends easier to understand.
 
   const chartData = Array.from(
     { length: 6 },
@@ -251,8 +196,6 @@ function FinancialCharts({ assessmentData }) {
     }
   )
 
-
-  // Extract the latest financial values.
   const latestBillAmount = Number(
     assessmentData.bill_amt1
   )
@@ -261,25 +204,11 @@ function FinancialCharts({ assessmentData }) {
     assessmentData.pay_amt1
   )
 
-
-  // ========================================================
-  // RENDER FINANCIAL CHARTS
-  // ========================================================
-
   return (
     <section className="min-w-0">
 
-      {/*
-        Mobile: Charts stacked vertically.
-        Tablet and desktop: Charts side by side.
-      */}
       <div className="grid grid-cols-1
                       md:grid-cols-2 gap-3">
-
-
-        {/* ================================================== */}
-        {/* BILL AMOUNT TREND                                  */}
-        {/* ================================================== */}
 
         <ChartCard
           title="Bill Amount Trend"
@@ -304,7 +233,6 @@ function FinancialCharts({ assessmentData }) {
               barCategoryGap="20%"
             >
 
-              {/* Gradient fill for bill amount bars */}
               <defs>
 
                 <linearGradient
@@ -331,16 +259,12 @@ function FinancialCharts({ assessmentData }) {
 
               </defs>
 
-
-              {/* Horizontal chart grid lines */}
               <CartesianGrid
                 strokeDasharray="4 4"
                 stroke="#E2DDE9"
                 vertical={false}
               />
 
-
-              {/* Historical month labels */}
               <XAxis
                 dataKey="month"
                 axisLine={false}
@@ -352,9 +276,6 @@ function FinancialCharts({ assessmentData }) {
                 }}
               />
 
-
-              {/* Bill amount axis */}
-              {/* Negative statement balances are supported. */}
               <YAxis
                 width={42}
                 axisLine={false}
@@ -371,15 +292,11 @@ function FinancialCharts({ assessmentData }) {
                 }}
               />
 
-
-              {/* Zero reference line for negative balances */}
               <ReferenceLine
                 y={0}
                 stroke="#C8C3D3"
               />
 
-
-              {/* Interactive tooltip */}
               <Tooltip
                 content={<FinancialTooltip />}
                 cursor={{
@@ -388,8 +305,6 @@ function FinancialCharts({ assessmentData }) {
                 }}
               />
 
-
-              {/* Actual customer bill amounts */}
               <Bar
                 dataKey="billAmount"
                 name="Bill Amount"
@@ -404,11 +319,6 @@ function FinancialCharts({ assessmentData }) {
           </ResponsiveContainer>
 
         </ChartCard>
-
-
-        {/* ================================================== */}
-        {/* PAYMENT AMOUNT TREND                               */}
-        {/* ================================================== */}
 
         <ChartCard
           title="Payment Amount Trend"
@@ -432,7 +342,6 @@ function FinancialCharts({ assessmentData }) {
               }}
             >
 
-              {/* Gradient fill below the payment line */}
               <defs>
 
                 <linearGradient
@@ -459,13 +368,11 @@ function FinancialCharts({ assessmentData }) {
 
               </defs>
 
-
               <CartesianGrid
                 strokeDasharray="4 4"
                 stroke="#E2DDE9"
                 vertical={false}
               />
-
 
               <XAxis
                 dataKey="month"
@@ -478,8 +385,6 @@ function FinancialCharts({ assessmentData }) {
                 }}
               />
 
-
-              {/* Payment amounts cannot be negative. */}
               <YAxis
                 width={42}
                 axisLine={false}
@@ -496,13 +401,10 @@ function FinancialCharts({ assessmentData }) {
                 }}
               />
 
-
               <Tooltip
                 content={<FinancialTooltip />}
               />
 
-
-              {/* Actual customer payment amounts */}
               <Area
                 type="linear"
                 dataKey="paymentAmount"
@@ -532,11 +434,6 @@ function FinancialCharts({ assessmentData }) {
         </ChartCard>
 
       </div>
-
-
-      {/* ==================================================== */}
-      {/* MODEL DISCLAIMER                                     */}
-      {/* ==================================================== */}
 
       <div className="mt-3 flex items-start
                       gap-2 px-1">

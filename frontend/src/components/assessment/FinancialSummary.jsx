@@ -1,4 +1,3 @@
-
 import {
   Layers,
   Wallet,
@@ -8,13 +7,6 @@ import {
   Info
 } from 'lucide-react'
 
-
-// ============================================================
-// FORMAT SUMMARY CURRENCY
-// ============================================================
-
-// Display compact currency values without unnecessary
-// decimal places while preserving meaningful decimals.
 function formatSummaryCurrency(amount) {
 
   return new Intl.NumberFormat('en-TW', {
@@ -25,11 +17,6 @@ function formatSummaryCurrency(amount) {
   }).format(amount)
 
 }
-
-
-// ============================================================
-// REUSABLE FINANCIAL SUMMARY CARD
-// ============================================================
 
 function SummaryCard({
   title,
@@ -48,7 +35,6 @@ function SummaryCard({
                     hover:border-brand-secondary/40
                     hover:shadow-sm">
 
-      {/* Financial indicator heading */}
       <div className="flex items-center gap-2">
 
         <Icon
@@ -65,8 +51,6 @@ function SummaryCard({
 
       </div>
 
-
-      {/* Dynamically calculated financial value */}
       <div className="mt-2 flex items-center
                       gap-1.5 flex-wrap">
 
@@ -78,7 +62,6 @@ function SummaryCard({
 
         </p>
 
-        {/* Optional explanation */}
         {description && (
 
           <span
@@ -101,22 +84,11 @@ function SummaryCard({
   )
 }
 
-
-// ============================================================
-// FINANCIAL SUMMARY COMPONENT
-// ============================================================
-
 function FinancialSummary({ assessmentData }) {
 
-  // Display summary only after a successful prediction.
   if (!assessmentData) {
     return null
   }
-
-
-  // ========================================================
-  // EXTRACT FINANCIAL FEATURES
-  // ========================================================
 
   const creditLimit = Number(
     assessmentData.credit_limit
@@ -130,33 +102,11 @@ function FinancialSummary({ assessmentData }) {
     assessmentData.pay_amt1
   )
 
-
-  // ========================================================
-  // CALCULATE LATEST BILL-TO-LIMIT RATIO
-  // ========================================================
-
-  // Formula:
-  // (Latest Bill Amount / Credit Limit) * 100
-  //
-  // Example:
-  // (25000 / 200000) * 100 = 12.50%
-  //
-  // This is a proxy for historical credit utilization,
-  // calculated using the available statement balance.
-  //
-  // Do not cap the ratio at 100%, because the statement
-  // balance can exceed the customer's credit limit.
-  //
   // A negative statement balance can represent a credit.
 
   const latestUtilization = creditLimit > 0
     ? (latestBillAmount / creditLimit) * 100
     : null
-
-
-  // ========================================================
-  // FINANCIAL SUMMARY CARD CONFIGURATION
-  // ========================================================
 
   const summaryItems = [
 
@@ -191,15 +141,9 @@ function FinancialSummary({ assessmentData }) {
 
   ]
 
-
-  // ========================================================
-  // RENDER FINANCIAL SUMMARY
-  // ========================================================
-
   return (
     <section className="min-w-0">
 
-      {/* Section heading */}
       <div className="flex items-center gap-2 mb-3">
 
         <Layers
@@ -216,8 +160,6 @@ function FinancialSummary({ assessmentData }) {
 
       </div>
 
-
-      {/* Responsive financial indicator cards */}
       <div className="grid grid-cols-2
                       md:grid-cols-4
                       xl:grid-cols-2

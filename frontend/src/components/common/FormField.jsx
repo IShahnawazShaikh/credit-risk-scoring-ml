@@ -1,4 +1,3 @@
-
 function FormField({
   label,
   name,
@@ -13,13 +12,6 @@ function FormField({
   max,
   step
 }) {
-
-  // ========================================================
-  // COMMON INPUT STYLING
-  // ========================================================
-
-  // Compact input height and padding.
-  // Maintain consistent styling for input and select fields.
 
   const fieldClassName = `
     w-full min-w-0
@@ -38,11 +30,9 @@ function FormField({
     disabled:bg-gray-50
   `
 
-
   return (
     <div className="min-w-0">
 
-      {/* Input field label */}
       <label
         htmlFor={name}
         className="flex items-center gap-1.5
@@ -51,7 +41,6 @@ function FormField({
                    text-ink-secondary"
       >
 
-        {/* Optional field icon */}
         {Icon && (
 
           <Icon
@@ -63,7 +52,6 @@ function FormField({
 
         {label}
 
-        {/* Required field indicator */}
         {required && (
 
           <span className="text-red-500">
@@ -73,11 +61,6 @@ function FormField({
         )}
 
       </label>
-
-
-      {/* ================================================== */}
-      {/* SELECT FIELD                                       */}
-      {/* ================================================== */}
 
       {options ? (
 
@@ -110,11 +93,6 @@ function FormField({
           ))}
 
         </select>
-
-
-      /* ==================================================== */
-      /* STANDARD INPUT FIELD                                 */
-      /* ==================================================== */
 
       ) : (
 

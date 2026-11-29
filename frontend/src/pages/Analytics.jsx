@@ -1,4 +1,3 @@
-
 import {
   Database,
   ShieldCheck,
@@ -31,11 +30,6 @@ import {
 
 import analytics from '../data/datasetAnalytics.json'
 
-
-// ==========================================================
-// CHART THEME CONFIGURATION
-// ==========================================================
-
 const COLORS = {
   primary: '#342568',
   secondary: '#087F6D',
@@ -51,20 +45,12 @@ const DEFAULT_COLORS = [
   COLORS.coral
 ]
 
-
-// ==========================================================
-// FORMATTING UTILITIES
-// ==========================================================
-
-// Format numerical values with thousands separators.
 function formatNumber(value) {
 
   return new Intl.NumberFormat('en-US').format(value)
 
 }
 
-
-// Format monetary values in New Taiwan Dollars.
 function formatCurrency(value) {
 
   return new Intl.NumberFormat('en-TW', {
@@ -75,8 +61,6 @@ function formatCurrency(value) {
 
 }
 
-
-// Compact chart axis labels.
 function formatCompactNumber(value) {
 
   return new Intl.NumberFormat('en-US', {
@@ -85,11 +69,6 @@ function formatCompactNumber(value) {
   }).format(value)
 
 }
-
-
-// ==========================================================
-// REUSABLE KPI CARD
-// ==========================================================
 
 function StatCard({
   title,
@@ -145,11 +124,6 @@ function StatCard({
   )
 
 }
-
-
-// ==========================================================
-// REUSABLE CHART PANEL
-// ==========================================================
 
 function ChartPanel({
   title,
@@ -226,11 +200,6 @@ function ChartPanel({
   )
 
 }
-
-
-// ==========================================================
-// REUSABLE CHART TOOLTIP
-// ==========================================================
 
 function AnalyticsTooltip({
   active,
@@ -323,11 +292,6 @@ function AnalyticsTooltip({
 
 }
 
-
-// ==========================================================
-// DEFAULT DISTRIBUTION CHART
-// ==========================================================
-
 function DefaultDistribution({ data, totalRecords }) {
 
   return (
@@ -378,7 +342,6 @@ function DefaultDistribution({ data, totalRecords }) {
 
         </ResponsiveContainer>
 
-        {/* Display the total records inside the donut. */}
         <div className="absolute inset-0
                         flex flex-col items-center
                         justify-center pointer-events-none">
@@ -458,11 +421,6 @@ function DefaultDistribution({ data, totalRecords }) {
   )
 
 }
-
-
-// ==========================================================
-// DATA QUALITY SUMMARY
-// ==========================================================
 
 function DataQuality({ quality, statistics }) {
 
@@ -593,11 +551,6 @@ function DataQuality({ quality, statistics }) {
 
 }
 
-
-// ==========================================================
-// CREDIT LIMIT DISTRIBUTION
-// ==========================================================
-
 function CreditLimitChart({ data }) {
 
   return (
@@ -670,11 +623,6 @@ function CreditLimitChart({ data }) {
 
 }
 
-
-// ==========================================================
-// AGE GROUP DEFAULT ANALYSIS
-// ==========================================================
-
 function AgeGroupChart({ data, overallDefaultRate }) {
 
   return (
@@ -729,7 +677,6 @@ function AgeGroupChart({ data, overallDefaultRate }) {
               }
             />
 
-            {/* Overall dataset default rate benchmark. */}
             <ReferenceLine
               y={overallDefaultRate}
               stroke={COLORS.coral}
@@ -765,11 +712,6 @@ function AgeGroupChart({ data, overallDefaultRate }) {
   )
 
 }
-
-
-// ==========================================================
-// REPAYMENT BEHAVIOR ANALYSIS
-// ==========================================================
 
 function RepaymentChart({ data }) {
 
@@ -858,11 +800,6 @@ function RepaymentChart({ data }) {
 
 }
 
-
-// ==========================================================
-// MONTHLY FINANCIAL TRENDS
-// ==========================================================
-
 function MonthlyFinancialChart({ data }) {
 
   return (
@@ -946,15 +883,8 @@ function MonthlyFinancialChart({ data }) {
 
 }
 
-
-// ==========================================================
-// FEATURE CORRELATION ANALYSIS
-// ==========================================================
-
 function CorrelationChart({ data }) {
 
-  // Display the 10 strongest absolute correlations.
-  // The Python script has already sorted these values.
   const topFeatures = data.slice(0, 10)
 
   return (
@@ -1068,15 +998,8 @@ function CorrelationChart({ data }) {
 
 }
 
-
-// ==========================================================
-// MAIN ANALYTICS PAGE
-// ==========================================================
-
 function Analytics() {
 
-  // Extract generated dataset statistics.
-  // No backend API request is required.
   const {
     dataset,
     dataQuality,
@@ -1089,17 +1012,11 @@ function Analytics() {
     featureCorrelations
   } = analytics
 
-
   return (
 
     <main className="w-full max-w-[1800px]
                      mx-auto px-3 sm:px-5 lg:px-6
                      py-4 lg:py-5 space-y-4">
-
-
-      {/* ================================================== */}
-      {/* PAGE HERO                                          */}
-      {/* ================================================== */}
 
       <section className="rounded-2xl
                           border border-white
@@ -1163,11 +1080,6 @@ function Analytics() {
 
       </section>
 
-
-      {/* ================================================== */}
-      {/* DATASET KPI CARDS                                  */}
-      {/* ================================================== */}
-
       <div className="grid grid-cols-2
                       lg:grid-cols-4 gap-3">
 
@@ -1205,11 +1117,6 @@ function Analytics() {
 
       </div>
 
-
-      {/* ================================================== */}
-      {/* DEFAULT DISTRIBUTION AND DATA QUALITY               */}
-      {/* ================================================== */}
-
       <div className="grid grid-cols-1
                       lg:grid-cols-2 gap-4">
 
@@ -1224,11 +1131,6 @@ function Analytics() {
         />
 
       </div>
-
-
-      {/* ================================================== */}
-      {/* CREDIT LIMIT AND AGE GROUP ANALYSIS                 */}
-      {/* ================================================== */}
 
       <div className="grid grid-cols-1
                       lg:grid-cols-2 gap-4">
@@ -1246,11 +1148,6 @@ function Analytics() {
 
       </div>
 
-
-      {/* ================================================== */}
-      {/* REPAYMENT AND MONTHLY FINANCIAL ANALYSIS             */}
-      {/* ================================================== */}
-
       <div className="grid grid-cols-1
                       lg:grid-cols-2 gap-4">
 
@@ -1264,19 +1161,9 @@ function Analytics() {
 
       </div>
 
-
-      {/* ================================================== */}
-      {/* FEATURE CORRELATION ANALYSIS                        */}
-      {/* ================================================== */}
-
       <CorrelationChart
         data={featureCorrelations}
       />
-
-
-      {/* ================================================== */}
-      {/* DATASET SOURCE AND LIMITATIONS                      */}
-      {/* ================================================== */}
 
       <section className="rounded-2xl
                           bg-white shadow-panel

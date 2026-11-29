@@ -1,4 +1,3 @@
-
 import {
   UserRound,
   Wallet,
@@ -16,15 +15,10 @@ import {
   MARITAL_STATUS_OPTIONS
 } from '../../constants/assessmentConstants'
 
-
 function CustomerInformation({ formData, onChange }) {
 
   return (
     <section className="min-w-0 mb-4 @container">
-
-      {/* ================================================== */}
-      {/* SECTION HEADING                                    */}
-      {/* ================================================== */}
 
       <div className="flex items-center gap-2
                       rounded-lg
@@ -48,29 +42,11 @@ function CustomerInformation({ formData, onChange }) {
 
       </div>
 
-
-      {/* ================================================== */}
-      {/* CUSTOMER INPUT FIELDS                              */}
-      {/* ================================================== */}
-
-      {/*
-        Container-based responsive grid.
-
-        The layout depends on the available width
-        of this component, not the entire browser window.
-
-        Small container: 1 column
-        Medium container: 2 columns
-        Wide container: 3 columns
-      */}
-
       <div className="grid grid-cols-1
                       @min-[280px]:grid-cols-2
                       @min-[440px]:grid-cols-3
                       gap-x-3 gap-y-3">
 
-
-        {/* Credit limit */}
         <FormField
           label="Credit Limit (NT$)"
           name="credit_limit"
@@ -83,8 +59,6 @@ function CustomerInformation({ formData, onChange }) {
           step="any"
         />
 
-
-        {/* Gender */}
         <FormField
           label="Gender"
           name="sex"
@@ -95,8 +69,6 @@ function CustomerInformation({ formData, onChange }) {
           icon={UserRound}
         />
 
-
-        {/* Customer age */}
         <FormField
           label="Age"
           name="age"
@@ -109,8 +81,6 @@ function CustomerInformation({ formData, onChange }) {
           step={1}
         />
 
-
-        {/* Education */}
         <FormField
           label="Education"
           name="education"
@@ -121,8 +91,6 @@ function CustomerInformation({ formData, onChange }) {
           icon={GraduationCap}
         />
 
-
-        {/* Marital status */}
         <FormField
           label="Marital Status"
           name="marriage"
@@ -134,11 +102,6 @@ function CustomerInformation({ formData, onChange }) {
         />
 
       </div>
-
-
-      {/* ================================================== */}
-      {/* HISTORICAL MODEL INFORMATION                       */}
-      {/* ================================================== */}
 
       <div className="mt-2.5
                       flex items-start gap-1.5">

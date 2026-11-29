@@ -4,12 +4,10 @@ from pathlib import Path
 import pandas as pd
 from ucimlrepo import fetch_ucirepo
 
-# Project root directory
 BASE_DIR = Path(__file__).resolve().parents[2]
 
 DATA_PATH = BASE_DIR / "data" / "raw" / "credit_default.csv"
 
-# Original UCI column names mapped to readable names
 COLUMN_NAMES = {
     "X1": "credit_limit",
     "X2": "sex",
@@ -53,13 +51,10 @@ def load_data():
 
         df = pd.concat([X, y], axis=1)
 
-        # Rename columns
         df = df.rename(columns=COLUMN_NAMES)
 
-        # Create folders if missing
         DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
 
-        # Save dataset
         df.to_csv(DATA_PATH, index=False)
 
         print(f"Dataset saved at: {DATA_PATH}")

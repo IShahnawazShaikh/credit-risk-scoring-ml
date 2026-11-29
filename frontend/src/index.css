@@ -1,36 +1,28 @@
 
 @import "tailwindcss";
 
-/* CreditRisk AI — Global Design System */
 @theme {
-  /* Brand colours */
   --color-brand-primary: #342568;
   --color-brand-secondary: #087F6D;
   --color-brand-accent: #FF7464;
 
-  /* Background colours */
   --color-surface-main: #F9F5F2;
   --color-surface-card: #FFFFFF;
   --color-surface-mint: #E0F2EA;
   --color-surface-lavender: #EEEBF7;
 
-  /* Typography colours */
   --color-ink-primary: #190F36;
   --color-ink-secondary: #625B75;
 
-  /* Risk indicators */
   --color-risk-high: #DC2626;
   --color-risk-low: #059669;
 
-  /* Typography */
   --font-sans: "Inter", system-ui, sans-serif;
   --font-display: "Georgia", serif;
 
-  /* Card shadows */
   --shadow-panel: 0 8px 30px rgba(25, 15, 54, 0.07);
 }
 
-/* Global styling */
 :root {
   font-family: var(--font-sans);
   color: var(--color-ink-primary);

@@ -1,4 +1,3 @@
-
 import {
   ChartNoAxesColumnIncreasing,
   CalendarDays,
@@ -10,12 +9,7 @@ import {
   REPAYMENT_STATUS_OPTIONS
 } from '../../constants/assessmentConstants'
 
-
 function FinancialHistory({ formData, onChange }) {
-
-  // ========================================================
-  // COMMON FINANCIAL INPUT STYLING
-  // ========================================================
 
   const inputClassName = `
     w-full min-w-0
@@ -33,20 +27,12 @@ function FinancialHistory({ formData, onChange }) {
     placeholder:text-gray-400
   `
 
-  // Shared grid configuration for header and data rows.
-  // This keeps all financial columns properly aligned.
-
   const financialGridClass = `
     grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.6fr)]
   `
 
-
   return (
     <section className="min-w-0 @container">
-
-      {/* ================================================== */}
-      {/* SECTION HEADING                                    */}
-      {/* ================================================== */}
 
       <div className="flex items-center gap-2
                       rounded-lg
@@ -70,7 +56,6 @@ function FinancialHistory({ formData, onChange }) {
 
       </div>
 
-
       <p className="text-[11px]
                     text-ink-secondary
                     mb-3">
@@ -79,11 +64,6 @@ function FinancialHistory({ formData, onChange }) {
         and repayment status. All amounts are in NT$.
 
       </p>
-
-
-      {/* ================================================== */}
-      {/* DESKTOP TABLE HEADER                               */}
-      {/* ================================================== */}
 
       <div className={`
         hidden @min-[440px]:grid
@@ -105,11 +85,6 @@ function FinancialHistory({ formData, onChange }) {
         <span>Repayment Status</span>
 
       </div>
-
-
-      {/* ================================================== */}
-      {/* SIX-MONTH FINANCIAL INPUT ROWS                     */}
-      {/* ================================================== */}
 
       <div className="space-y-2
                       @min-[440px]:space-y-0">
@@ -138,10 +113,6 @@ function FinancialHistory({ formData, onChange }) {
             `}
           >
 
-            {/* ============================================ */}
-            {/* MONTH LABEL                                  */}
-            {/* ============================================ */}
-
             <div className="col-span-2
                             @min-[440px]:col-span-1
                             flex items-center gap-1">
@@ -166,11 +137,6 @@ function FinancialHistory({ formData, onChange }) {
               </span>
 
             </div>
-
-
-            {/* ============================================ */}
-            {/* BILL AMOUNT                                  */}
-            {/* ============================================ */}
 
             <div className="min-w-0">
 
@@ -199,11 +165,6 @@ function FinancialHistory({ formData, onChange }) {
 
             </div>
 
-
-            {/* ============================================ */}
-            {/* PAYMENT AMOUNT                               */}
-            {/* ============================================ */}
-
             <div className="min-w-0">
 
               <label
@@ -231,11 +192,6 @@ function FinancialHistory({ formData, onChange }) {
               />
 
             </div>
-
-
-            {/* ============================================ */}
-            {/* REPAYMENT STATUS                             */}
-            {/* ============================================ */}
 
             <div className="min-w-0 col-span-2
                             @min-[440px]:col-span-1">
@@ -288,11 +244,6 @@ function FinancialHistory({ formData, onChange }) {
         ))}
 
       </div>
-
-
-      {/* ================================================== */}
-      {/* FINANCIAL DATA INFORMATION                         */}
-      {/* ================================================== */}
 
       <div className="mt-2.5 flex items-start gap-1.5">
 

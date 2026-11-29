@@ -1,16 +1,7 @@
-
 import {
   ShieldCheck,
   CheckCircle2
 } from 'lucide-react'
-
-
-// ============================================================
-// CREDIT CARD ILLUSTRATION
-// ============================================================
-
-// Lightweight SVG illustration.
-// No external images or additional dependencies required.
 
 function CreditCardIllustration() {
 
@@ -23,7 +14,6 @@ function CreditCardIllustration() {
 
       <defs>
 
-        {/* Main credit card gradient */}
         <linearGradient
           id="heroCardGradient"
           x1="0"
@@ -44,8 +34,6 @@ function CreditCardIllustration() {
 
         </linearGradient>
 
-
-        {/* Background card gradient */}
         <linearGradient
           id="heroMintGradient"
           x1="0"
@@ -68,8 +56,6 @@ function CreditCardIllustration() {
 
       </defs>
 
-
-      {/* Decorative background */}
       <circle
         cx="155"
         cy="80"
@@ -78,8 +64,6 @@ function CreditCardIllustration() {
         opacity="0.65"
       />
 
-
-      {/* Secondary credit card */}
       <rect
         x="65"
         y="28"
@@ -90,8 +74,6 @@ function CreditCardIllustration() {
         transform="rotate(9 165 85)"
       />
 
-
-      {/* Main credit card */}
       <g transform="rotate(-7 140 75)">
 
         <rect
@@ -103,8 +85,6 @@ function CreditCardIllustration() {
           fill="url(#heroCardGradient)"
         />
 
-
-        {/* Decorative card pattern */}
         <circle
           cx="200"
           cy="90"
@@ -121,8 +101,6 @@ function CreditCardIllustration() {
           opacity="0.06"
         />
 
-
-        {/* Credit card chip */}
         <rect
           x="44"
           y="40"
@@ -138,8 +116,6 @@ function CreditCardIllustration() {
           strokeWidth="1"
         />
 
-
-        {/* Decorative payment circles */}
         <circle
           cx="215"
           cy="39"
@@ -155,8 +131,6 @@ function CreditCardIllustration() {
           opacity="0.9"
         />
 
-
-        {/* Synthetic masked card number */}
         <text
           x="44"
           y="91"
@@ -169,8 +143,6 @@ function CreditCardIllustration() {
 
         </text>
 
-
-        {/* Card branding */}
         <text
           x="44"
           y="117"
@@ -185,8 +157,6 @@ function CreditCardIllustration() {
 
       </g>
 
-
-      {/* Decorative verification indicator */}
       <circle
         cx="246"
         cy="119"
@@ -209,11 +179,6 @@ function CreditCardIllustration() {
   )
 }
 
-
-// ============================================================
-// HERO BANNER COMPONENT
-// ============================================================
-
 function HeroBanner() {
 
   return (
@@ -221,7 +186,6 @@ function HeroBanner() {
                         mx-auto px-3 sm:px-5 lg:px-6
                         pt-3 lg:pt-4">
 
-      {/* Compact horizontal banner */}
       <div className="relative overflow-hidden
                       rounded-2xl
                       border border-white
@@ -236,14 +200,8 @@ function HeroBanner() {
                         lg:grid-cols-[minmax(0,1fr)_250px]
                         items-center gap-3 lg:gap-6">
 
-
-          {/* ============================================== */}
-          {/* LEFT: HERO CONTENT                             */}
-          {/* ============================================== */}
-
           <div className="min-w-0">
 
-            {/* Product category */}
             <div className="flex items-center gap-1.5
                             text-brand-secondary">
 
@@ -262,8 +220,6 @@ function HeroBanner() {
 
             </div>
 
-
-            {/* Main heading */}
             <h1 className="mt-2
                            text-2xl sm:text-3xl
                            xl:text-4xl
@@ -276,8 +232,6 @@ function HeroBanner() {
 
             </h1>
 
-
-            {/* Compact description */}
             <p className="mt-1.5
                           text-xs sm:text-sm
                           lg:text-base
@@ -290,8 +244,6 @@ function HeroBanner() {
 
             </p>
 
-
-            {/* Key product capabilities */}
             <div className="mt-3 flex flex-wrap
                             items-center
                             gap-x-5 gap-y-2">
@@ -312,7 +264,6 @@ function HeroBanner() {
 
               </div>
 
-
               <div className="flex items-center gap-1.5">
 
                 <CheckCircle2
@@ -328,7 +279,6 @@ function HeroBanner() {
                 </span>
 
               </div>
-
 
               <div className="hidden sm:flex
                               items-center gap-1.5">
@@ -350,14 +300,6 @@ function HeroBanner() {
             </div>
 
           </div>
-
-
-          {/* ============================================== */}
-          {/* RIGHT: CREDIT CARD ILLUSTRATION                */}
-          {/* ============================================== */}
-
-          {/* Hide illustration on smaller screens to
-              maximize available dashboard space. */}
 
           <div className="hidden lg:flex
                           items-center justify-center
